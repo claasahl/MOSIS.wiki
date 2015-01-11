@@ -17,7 +17,7 @@ The _process_ method does not directly provide a set of return values. Instead, 
 
 Additionally there is always the option to extend any existing module. This is particularly useful if a module already behaves in almost the expected way. Regardless, whether _ProcessorAdapter_ or any other existing module is used as template, the _process_ method must execute as fast as possible. The method may ba called serveral thousand times per seconds (or more). Thus long running tasks should be avoided.
 
-\paragraph{Related design problems:}
+### Related Design Problems:
 * \refsss{module} \nameref{subsubsec:module}
 * \refsss{configurable-adapter} \nameref{subsubsec:configurable-adapter}
 
@@ -29,7 +29,7 @@ The framework already provides the means to create such modules. Although they c
 
 However, if one wanted to generate statistics on the processing time that some module requires, then this can be most easily done by extending _DecoratorProcessor_. An examples that demonstrates the addition of a decorating module is shown in \refl{example_statistics}.
 
-\paragraph{Related design problems:}
+### Related Design Problems:
 * \refsss{module} \nameref{subsubsec:module}
 * \refsss{decorating-processor} \nameref{subsubsec:decorating-processor}
 
@@ -43,7 +43,7 @@ In cases where no streaming is involved, the _DataHandler_ class can be utilized
 
 An example for implementing raw access to a file is shown in \refl{example_access_files}. The realization is done by implementing the _StreamHandlerImpl_ interface. Another example is listed in \refl{example_access_queue} where the _DataHandler_ class is extended to utilize a queue.
 
-\paragraph{Related design problems:}
+### Related Design Problems:
 * \refsss{stream-impl} \nameref{subsubsec:stream-impl}
 * \refsss{data-handler} \nameref{subsubsec:data-handler}
 
@@ -59,7 +59,7 @@ This would be the case if the _Link_ is supposed to perform more than simple dat
 
 An example for implementing the _push_ method is shown in \refl{example_filter}. It demonstrates the case where one would want to filter the flow of data between two modules, then this is most easily done by extending the _LinkAdapter_ class and specializing the _push_ behavior.
 
-\paragraph{Related design problems:}
+### Related Design Problems:
 * \refsss{link} \nameref{subsubsec:link}
 * \refsss{configurable} \nameref{subsubsec:configurable}
 
@@ -69,9 +69,9 @@ From time to time, it may be beneficial to add an analysis mechanism or function
 
 The general idea is that an _Iterator_ is utilized (by the framework) to visit all nodes within a graph in an orderly fashion. For each type of node, the _Visitor_ interface provides a corresponding method (e.g. _visitPlainNode_ and _visitCompositeNode_). Both of which can be freely implemented. When visiting a node, a method that corresponds to the type of node (i.e. _PlainNode_ and _CompositeNode_), is called on the _Visitor_ interface. Functions of this sort may have certain assumptions on the ordering of modules. Thus one should consider available _Iterator_ implementations and check whether they already fulfil the requirements. If not, it may be necessary to implement a corresponding _Iterator_ as well.
 
-For example if one wanted to analyze a graph in order to determine its’ leafs and roots, then it is easily created by implementing the _Visitor_ interface. The \refl{example_roots_and_leafs} shows a _Visitor_ that keeps track of roots and leafs.
+For example if one wanted to initialize all modules within a graph, this functionality is easily created by implementing the _Visitor_ interface. The \refl{example_setting_up} shows a _Visitor_ that visits all modules exactly once and calls there _setUp_ method.
 
-\paragraph{Related design problems:}
+### Related Design Problems:
 * \refsss{visitor} \nameref{subsubsec:visitor}
 * \refsss{iterator} \nameref{subsubsec:iterator}
 
@@ -83,7 +83,7 @@ The main methods of this interface are _hasNext_ and _next_. They are utilized t
 
 An example of an _Iterator_ implementation is shown in \refl{example_iterator}. The shown example provides sequential access to a graph of modules in such a way that the items are returned with respect to their depth within the graph (i.e. shortest distance from a root). It is a level ordered _Iterator_.
 
-\paragraph{Related design problems:}
+### Related Design Problems:
 * \refsss{iterator} \nameref{subsubsec:iterator}
 * \refsss{visitor} \nameref{subsubsec:visitor}
 	
