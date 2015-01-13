@@ -47,7 +47,7 @@ A naive realization of such functionality could implement configurable parameter
 
 The _Strategy_ interface is represented by the _Configurable_ class. The _Configurable_ interface contains three methods for retrieving and manipulating parameters. The interface can then be implemented in various ways and may be reused throughout the framework. It can be utilized to retrieve all available configuration parameters (i.e. _getParameters_ method), to retrieve actual configuration parameter values (i.e. _getParameter_ returns the corresponding value given a parameter name) and manipulate configuration parameter values (i.e. _setParameter_ sets the corresponding value that is associated with a parameter name).
 
-The reason of this interface is that there are multiple places in the framework where such configuration options are useful. They are shown in ``\nameref{subsubsec:module}'' (see \refsss{module}), ``\nameref{subsubsec:link}'' (see \refsss{stream-impl}) and ``\nameref{subsubsec:stream-impl}'' (see \refsss{link}). If it was not for them, the _Configurable_ and _Processor_ interfaces could be merged into a single interface.
+The reason of this interface is that there are multiple places in the framework where such configuration options are useful. They are shown in [Which functionality must a module provide?](#which-functionality-must-a-module-provide), ``\nameref{subsubsec:link}'' (see \refsss{stream-impl}) and ``\nameref{subsubsec:stream-impl}'' (see \refsss{link}). If it was not for them, the _Configurable_ and _Processor_ interfaces could be merged into a single interface.
 
 
 ### How can parameters be constrained / conditioned? 
@@ -55,7 +55,7 @@ With the introduction of configuration parameters, it also becomes necessary to 
 
 In order to allow a large diversity of such constraints and reduced coupling. The strategy design pattern is used once more.
 
-**Design Pattern:** For more information on the strategy design pattern refer to ``\nameref{subsubsec:module}'' (see \refsss{module}). There, its structure and participants are described in more detail. The pattern itself is an object-based behavioral design pattern that allows interchangeability of components within a family of algorithms at run-time.
+**Design Pattern:** For more information on the strategy design pattern refer to [Which functionality must a module provide?](#which-functionality-must-a-module-provide). There, its structure and participants are described in more detail. The pattern itself is an object-based behavioral design pattern that allows interchangeability of components within a family of algorithms at run-time.
 
 **Implementation:** \reff{strategy-impl-condition} shows the structure and implementation of the strategy design pattern in this context. Again, no major adjustments were required.
 
@@ -67,7 +67,7 @@ The _Strategy_ class is represented by the _Condition_ interface. The _Condition
 ### How are dependencies and relations between parameters expressed?
 With increasingly capable modules, it is likely that there is the need to express relations among configuration parameters. This can be helpful to automatically convert between a set of different units (e.g. \celsius{} and \farenheit{}, seconds and date, etc.), but it can also the used to further constraint configuration parameters based on another parameter's value. In short, it synchronizes configuration parameters within a module as long as a relation among them has been (explicitly) defined. Again, the strategy is utilized to realize this functionality in a way that allows great diversity and does not require a tight coupling. 
 
-**Design Pattern:** For more information on the strategy design pattern refer to ``\nameref{subsubsec:module}'' (see \refsss{module}). Details on the structure and participants can be reviewed there. This design pattern enables interchangeability of components within a family of algorithms at run-time and belongs to the category of object-based behavioral design patterns.
+**Design Pattern:** For more information on the strategy design pattern refer to [Which functionality must a module provide?](#which-functionality-must-a-module-provide). Details on the structure and participants can be reviewed there. This design pattern enables interchangeability of components within a family of algorithms at run-time and belongs to the category of object-based behavioral design patterns.
 
 **Implementation:** The realization of this design pattern is shown in \reff{strategy-impl-relation}. No major adjustments were required.
 
