@@ -39,7 +39,7 @@ As described earlier, each module is intended to perform a single task only. How
 
 A naive realization of such functionality could implement configurable parameters in each module individually (e.g. _getFrequency_ and _setFrequency_ in case of the low pass filter). However, this approach would enforce a tight coupling between modules and clients using them. Thus clients would no longer be able to utilize the _Processor_ interface to its full degree. Instead, they have to remember the interface for each module separately. For these reasons the strategy design pattern is utilized. A common interface for configuration of parameters is defined. Thus reducing the coupling between modules and clients, as they can again utilize the _Processor_ interface.
 
-**Design Pattern:** The structure and their corresponding participants of the strategy design pattern have been described earlier in this chapter. For more details on the strategy design pattern refer to [Which functionality must a module provide?](#which-functionality-must-a-module-provide]) (#which-functionality-must-a-module-provide]).
+**Design Pattern:** The structure and their corresponding participants of the strategy design pattern have been described earlier in this chapter. For more details on the strategy design pattern refer to [#which-functionality-must-a-module-provide](Which functionality must a module provide?).
 
 **Implementation:** \reff{strategy-impl-configurable} highlights the implementation of the strategy design pattern in this context. There was no need for major adjustments.
 
