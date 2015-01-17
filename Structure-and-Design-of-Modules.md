@@ -39,7 +39,7 @@ As described earlier, each module is intended to perform a single task only. How
 
 A naive realization of such functionality could implement configurable parameters in each module individually (e.g. _getFrequency_ and _setFrequency_ in case of the low pass filter). However, this approach would enforce a tight coupling between modules and clients using them. Thus clients would no longer be able to utilize the _Processor_ interface to its full degree. Instead, they have to remember the interface for each module separately. For these reasons the strategy design pattern is utilized. A common interface for configuration of parameters is defined. Thus reducing the coupling between modules and clients, as they can again utilize the _Processor_ interface.
 
-**Design Pattern:** The structure and their corresponding participants of the strategy design pattern have been described earlier in this chapter. For more details on the strategy design pattern refer to [Which functionality must a module provide?](#which-functionality-must-a-module-provide).
+**Design Pattern:** The structure and their corresponding participants of the strategy design pattern have been described earlier in this chapter. For more details on the strategy design pattern refer to [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]].
 
 **Implementation:** \reff{strategy-impl-configurable} highlights the implementation of the strategy design pattern in this context. There was no need for major adjustments.
 
@@ -47,7 +47,7 @@ A naive realization of such functionality could implement configurable parameter
 
 The _Strategy_ interface is represented by the _Configurable_ class. The _Configurable_ interface contains three methods for retrieving and manipulating parameters. The interface can then be implemented in various ways and may be reused throughout the framework. It can be utilized to retrieve all available configuration parameters (i.e. _getParameters_ method), to retrieve actual configuration parameter values (i.e. _getParameter_ returns the corresponding value given a parameter name) and manipulate configuration parameter values (i.e. _setParameter_ sets the corresponding value that is associated with a parameter name).
 
-The reason of this interface is that there are multiple places in the framework where such configuration options are useful. They are shown in [Which functionality must a module provide?](#which-functionality-must-a-module-provide), ``\nameref{subsubsec:link}'' (see \refsss{stream-impl}) and ``\nameref{subsubsec:stream-impl}'' (see \refsss{link}). If it was not for them, the _Configurable_ and _Processor_ interfaces could be merged into a single interface.
+The reason of this interface is that there are multiple places in the framework where such configuration options are useful. They are shown in [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]], [[How does information travel in-between modules / nodes?|Flow-In-Between-Modules#how-does-information-travel-in-between-modules--nodes]] and [[Can data format and kind of stream vary independently?|Data-Sources-and-Sinks#can-data-format-and-kind-of-stream-vary-independently]]. If it was not for them, the _Configurable_ and _Processor_ interfaces could be merged into a single interface.
 
 
 ### How can parameters be constrained / conditioned? 
@@ -55,7 +55,7 @@ With the introduction of configuration parameters, it also becomes necessary to 
 
 In order to allow a large diversity of such constraints and reduced coupling. The strategy design pattern is used once more.
 
-**Design Pattern:** For more information on the strategy design pattern refer to [Which functionality must a module provide?](#which-functionality-must-a-module-provide). There, its structure and participants are described in more detail. The pattern itself is an object-based behavioral design pattern that allows interchangeability of components within a family of algorithms at run-time.
+**Design Pattern:** For more information on the strategy design pattern refer to [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]]. There, its structure and participants are described in more detail. The pattern itself is an object-based behavioral design pattern that allows interchangeability of components within a family of algorithms at run-time.
 
 **Implementation:** \reff{strategy-impl-condition} shows the structure and implementation of the strategy design pattern in this context. Again, no major adjustments were required.
 
@@ -67,7 +67,7 @@ The _Strategy_ class is represented by the _Condition_ interface. The _Condition
 ### How are dependencies and relations between parameters expressed?
 With increasingly capable modules, it is likely that there is the need to express relations among configuration parameters. This can be helpful to automatically convert between a set of different units (e.g. \celsius{} and \farenheit{}, seconds and date, etc.), but it can also the used to further constraint configuration parameters based on another parameter's value. In short, it synchronizes configuration parameters within a module as long as a relation among them has been (explicitly) defined. Again, the strategy is utilized to realize this functionality in a way that allows great diversity and does not require a tight coupling. 
 
-**Design Pattern:** For more information on the strategy design pattern refer to [Which functionality must a module provide?](#which-functionality-must-a-module-provide). Details on the structure and participants can be reviewed there. This design pattern enables interchangeability of components within a family of algorithms at run-time and belongs to the category of object-based behavioral design patterns.
+**Design Pattern:** For more information on the strategy design pattern refer to [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]]. Details on the structure and participants can be reviewed there. This design pattern enables interchangeability of components within a family of algorithms at run-time and belongs to the category of object-based behavioral design patterns.
 
 **Implementation:** The realization of this design pattern is shown in \reff{strategy-impl-relation}. No major adjustments were required.
 
@@ -105,7 +105,7 @@ The _ConfigurableAdapter_ class acts a _Configurable_ class, but also allows con
 
 
 ### How can typed parameters (i.e. not just strings) be supported?
-The configuration of modules and links (see ``\nameref{subsec:design-problems}'' in \refss{design-problems}) are coined towards utilization of strings to enhance portability of the framework (to different programming languages and operating systems). However, it is likely to become frustratingly cumbersome to convert non-string parameters back and forth all the time. To ease this burden, the framework employs the template design pattern in order to provide access to parameters in the form of primitive data types. This enables the change of parameters without the hassle of converting them manually.
+The configuration of modules and links (see [[Design Problems|Design-Problems]]) are coined towards utilization of strings to enhance portability of the framework (to different programming languages and operating systems). However, it is likely to become frustratingly cumbersome to convert non-string parameters back and forth all the time. To ease this burden, the framework employs the template design pattern in order to provide access to parameters in the form of primitive data types. This enables the change of parameters without the hassle of converting them manually.
 
 The template design pattern offers access to parameters in the form of primitive data types (i.e. integer, boolean, floating point numbers, etc.). However, it internally only utilizes the original string-based interface. In doing so the template takes care of the conversion to and from strings, whereas a naive implementation would likely store these parameters of different types separately. Thus affecting portability of the framework as it increases the framework's dependency of the chosen programming language and in some cases the operating system in use as well (i.e. at the very least it makes it more difficult and complex to port).
 
@@ -123,7 +123,7 @@ The following paragraphs are based on the definition of the template design patt
 
 **Implementation:** The actual implementation of the template design pattern can be reviewed in \reff{template-impl}. The naming and structure of the interfaces have been adapted to reflect the context, in which they are used, more accurately.
 
-Here the _AbstractClass_ class is represented by the class _ConfigurableAdapter_. This class provides three primitive methods that are subject to variations and defines several template methods that utilize them. The actual primitive methods correspond to the interface defined by _Configurable_ (see \nameref{subsubsec:configurable} in \refsss{configurable}). All template methods direct their calls towards these methods, thus allowing to store and to retrieve configuration parameters of numerous data types (i.e. boolean, integer, etc.).
+Here the _AbstractClass_ class is represented by the class _ConfigurableAdapter_. This class provides three primitive methods that are subject to variations and defines several template methods that utilize them. The actual primitive methods correspond to the interface defined by _Configurable_ (see [[How can modules be configured / parametrized?|structure-and-design-of-modules#how-can-modules-be-configured--parametrized]]). All template methods direct their calls towards these methods, thus allowing to store and to retrieve configuration parameters of numerous data types (i.e. boolean, integer, etc.).
 
 e.g. storing and retrieving of configuration parameters as a boolean value is realized in templates methods _getBoolean_ and _setBoolean_. Both of these methods utilize the _Configurable_ interface internally. Thus, they also take care of any necessary conversions between string values and their boolean representations.
 
