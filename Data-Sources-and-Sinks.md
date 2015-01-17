@@ -1,4 +1,4 @@
-This section discusses matters related to the third design problem (i.e. \nameref{subsec:data_sources_and_sinks}). Several related requirements (see \refs{rq}) are picked-up in the course of this section. The most involved ones are highlighted hereafter.
+This section discusses matters related to the third design problem (i.e. data sources and sinks). Several related requirements (see \refs{rq}) are picked-up in the course of this section. The most involved ones are highlighted hereafter.
 
 * Stream-based: This part of the framework must be designed in such a way that it enables a stream-based processing of data samples. The reading and writing mechanisms should work with a single data sample at a time.
 * Scalability: These mechanisms must also be able to handle varying sizes of datasets. Smaller datasets (i.e. less than $10^4$ data samples) as well as large datasets (i.e. greater than $10^6$ data samples) should be supported.
@@ -9,7 +9,7 @@ This section discusses matters related to the third design problem (i.e. \namere
 ### Where does data come from and go to? 
 The whole framework would not make much sense without an easy possibility to utilize existing data data sources (i.e. files, network, etc.). Thus, the framework provides the means to read and write arbitrary data. It should enable developers to access available data files, network-based data sources and so on. However, there should be no tight coupling between the framework and its data sources or data sinks. Instead, they should be an integral part of it (i.e. they should be a regular module). This way data sources and sinks can be treated uniformly with any other module in the framework. In order to accomplish this, the strategy design pattern is employed to avoid unnecessary redundancies in the source code.
 
-**Design Pattern:** The strategy design pattern has been discussed previously. Refer to ``\nameref{subsubsec:module}'' (see \refsss{module}) for more details on its structure, participants and so on.
+**Design Pattern:** The strategy design pattern has been discussed previously. Refer to [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]] for more details on its structure, participants and so on.
 
 **Implementation:** \reff{strategy-impl-data-handler} shows the strategy design pattern and the way it is implemented in the framework. There were no noteworthy adjustments required.
 
@@ -17,7 +17,7 @@ The whole framework would not make much sense without an easy possibility to uti
 
 The _Strategy_ class is represented by the _DataHandler_ class. It resembles a typical module, but already provides commonly utilized configuration parameters. These can be used to make the _DataHandler_ read-only, write-only as well as readable and writable. Additionally, it provides a minimal basis for those modules that want to read / write data.
 
-It should be noted that this _DataHandler_ class merely provides an abstract and very basic view on the topic in question. In most cases, an existing implementation of the interface might be more preferable than starting from scratch. In particular, refer to ``\nameref{subsubsec:stream-impl}'' (see \refsss{stream-impl}) if stream-based resources (i.e. files, network, etc.) are involved.
+It should be noted that this _DataHandler_ class merely provides an abstract and very basic view on the topic in question. In most cases, an existing implementation of the interface might be more preferable than starting from scratch. In particular, refer to [[Can data format and kind of stream vary independently?|Data-Sources-and-Sinks#can-data-format-and-kind-of-stream-vary-independently]] if stream-based resources (i.e. files, network, etc.) are involved.
 
 
 ### Can data format and kind of stream vary independently?
