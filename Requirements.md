@@ -1,1 +1,11 @@
-... coming soon
+The following requirements are related to the architecture of this time series analysis framework. Here, the general idea is to implicitly promote online and modularized analysis in stream-based data.
+
+\begin{awesome_itemize}
+* *Stream-based:* The framework is expected to highlight a stream-based processing approach. By doing so the framework reminds application developers that a definitive start or end of data may not always be known. Instead, an online analysis for each data sample is implicitly suggested.
+* *Iterative:* Each data sample is read, possibly transformed and processed on its own. A module within the framework accepts individual data samples or a bulk of them and processes them one after another.
+* *Scalability:* Samples in data streams are not necessarily limited to a few hundreds or thousands, but may in fact be several million samples long (or even infinite). A framework for stream-based analysis must be able to cope with such diversity. Not all algorithms in the framework are required to adhere and handle such quantities, but the framework in itself certainly has to provide the means to handle a potentially infinite stream of information.
+* *Flexibility:* The flow of data, from one module to another module, must not necessarily be static. Although in many cases a static (unchanging) flow of information is sufficient, there are expectations in which a more flexible way (\gls{ie} conditional branching) can be beneficial. \Gls{eg} incoming data does not have statically predefined format and may vary. Depending on the variation, a separate module may be utilized to process the received data.
+* *Reusability:* The reusability of framework components and modules is essential. Use of design patterns \cite{design_patterns} and unified interfaces for modules and their parameterization is intended.
+* *Extensibility:* The striven time series analysis framework must be extendable in the sense that adding new data sources and algorithms (\gls{ie} adding new modules) is not cumbersome. The cost of adding a new module must be weighted against the usability of the rest of the framework. The frequency of adding a new module should also be taken into account.
+* *Support for distribution:* A potential distribution of framework modules and components across multiple threads, processes or devices is desirable.
+\end{awesome_itemize}
