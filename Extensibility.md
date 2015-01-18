@@ -18,8 +18,8 @@ The _process_ method does not directly provide a set of return values. Instead, 
 Additionally there is always the option to extend any existing module. This is particularly useful if a module already behaves in almost the expected way. Regardless, whether _ProcessorAdapter_ or any other existing module is used as template, the _process_ method must execute as fast as possible. The method may ba called serveral thousand times per seconds (or more). Thus long running tasks should be avoided.
 
 ### Related Design Problems:
-* \refsss{module} \nameref{subsubsec:module}
-* \refsss{configurable-adapter} \nameref{subsubsec:configurable-adapter}
+* [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]]
+* [[How do these objects (i.e. Configurable, Relation, Condition) work together?|structure-and-design-of-modules#how-do-these-objects-ie-configurable-relation-condition-work-together]]
 
 
 ## Wrapping and Decorating Modules
@@ -30,8 +30,8 @@ The framework already provides the means to create such modules. Although they c
 However, if one wanted to generate statistics on the processing time that some module requires, then this can be most easily done by extending _DecoratorProcessor_. An examples that demonstrates the addition of a decorating module is shown in \refl{example_statistics}.
 
 ### Related Design Problems:
-* \refsss{module} \nameref{subsubsec:module}
-* \refsss{decorating-processor} \nameref{subsubsec:decorating-processor}
+* [[Which functionality must a module provide?|structure-and-design-of-modules#which-functionality-must-a-module-provide]]
+* [[Can a module's functionality be dynamically extended?|structure-and-design-of-modules#can-a-modules-functionality-be-dynamically-extended]]
 
 
 ## Data Sources and Sinks
@@ -44,8 +44,8 @@ In cases where no streaming is involved, the _DataHandler_ class can be utilized
 An example for implementing raw access to a file is shown in \refl{example_access_files}. The realization is done by implementing the _StreamHandlerImpl_ interface. Another example is listed in \refl{example_access_queue} where the _DataHandler_ class is extended to utilize a queue.
 
 ### Related Design Problems:
-* \refsss{stream-impl} \nameref{subsubsec:stream-impl}
-* \refsss{data-handler} \nameref{subsubsec:data-handler}
+* [[Can data format and kind of stream vary independently?|Data-Sources-and-Sinks#can-data-format-and-kind-of-stream-vary-independently]]
+* [[Where does data come from and go to?|Data-Sources-and-Sinks#where-does-data-come-from-and-go-to]]
 
 
 ## Links
@@ -60,8 +60,8 @@ This would be the case if the _Link_ is supposed to perform more than simple dat
 An example for implementing the _push_ method is shown in \refl{example_filter}. It demonstrates the case where one would want to filter the flow of data between two modules, then this is most easily done by extending the _LinkAdapter_ class and specializing the _push_ behavior.
 
 ### Related Design Problems:
-* \refsss{link} \nameref{subsubsec:link}
-* \refsss{configurable} \nameref{subsubsec:configurable}
+* [[How does information travel in-between modules / nodes?|Flow-In-Between-Modules#how-does-information-travel-in-between-modules--nodes]]
+* [[How can modules be configured / parametrized?|structure-and-design-of-modules#how-can-modules-be-configured--parametrized]]
 
 
 ## Functions Across the Entire Graph
@@ -72,8 +72,8 @@ The general idea is that an _Iterator_ is utilized (by the framework) to visit a
 For example if one wanted to initialize all modules within a graph, this functionality is easily created by implementing the _Visitor_ interface. The \refl{example_setting_up} shows a _Visitor_ that visits all modules exactly once and calls there _setUp_ method.
 
 ### Related Design Problems:
-* \refsss{visitor} \nameref{subsubsec:visitor}
-* \refsss{iterator} \nameref{subsubsec:iterator}
+* [[How are functions across the (entire) graph implemented (i.e. processing of data or serialization of graph)?|Flow-In-Between-Modules#how-are-functions-across-the-entire-graph-implemented-ie-processing-of-data-or-serialization-of-graph]]
+* [[How can contents of compositions be accessed sequentially?|Flow-In-Between-Modules#how-can-contents-of-compositions-be-accessed-sequentially]]
 
 
 ## Alternative Traversal Methods
@@ -84,6 +84,6 @@ The main methods of this interface are _hasNext_ and _next_. They are utilized t
 An example of an _Iterator_ implementation is shown in \refl{example_iterator}. The shown example provides sequential access to a graph of modules in such a way that the items are returned with respect to their depth within the graph (i.e. shortest distance from a root). It is a level ordered _Iterator_.
 
 ### Related Design Problems:
-* \refsss{iterator} \nameref{subsubsec:iterator}
-* \refsss{visitor} \nameref{subsubsec:visitor}
+* [[How can contents of compositions be accessed sequentially?|Flow-In-Between-Modules#how-can-contents-of-compositions-be-accessed-sequentially]]
+* [[How are functions across the (entire) graph implemented (i.e. processing of data or serialization of graph)?|Flow-In-Between-Modules#how-are-functions-across-the-entire-graph-implemented-ie-processing-of-data-or-serialization-of-graph]]
 	
