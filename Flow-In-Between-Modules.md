@@ -1,11 +1,11 @@
 ## Flow In-between Modules 
 This section is dedicated to the description of information flow in-between modules. More precisely, it highlights several important aspects associated with inter-module communication. The following requirements are related to this design problem.
 
-* Iterative: The modules in the framework need to be invoked with every data sample of a data stream. This part of the framework must be designed to enable just that. 
-* Scalability: This part of the framework has to take care that modules are delivered with their data samples. It should not matter whether the stream contains several hundred data samples nor should it matter whether it ever ends.
-* Flexibility: The data flow between two modules does not need to be designed in a static way. Instead, it should allow filtering (i.e. only passing integers, ignoring string values, etc.) to enable a dynamic flow and flexible junctions between modules.
-* Reusability: Just as important as the previous design problem, the components in this part of the framework should be designed in such a way that they can actually be reused throughout the framework.
-* Extensibility: It must be possible to add further kinds of _Link_ components and _Iterator_ components. This should be possible without a hassle.
+* **Iterative**: The modules in the framework need to be invoked with every data sample of a data stream. This part of the framework must be designed to enable just that. 
+* **Scalability**: This part of the framework has to take care that modules are delivered with their data samples. It should not matter whether the stream contains several hundred data samples nor should it matter whether it ever ends.
+* **Flexibility**: The data flow between two modules does not need to be designed in a static way. Instead, it should allow filtering (i.e. only passing integers, ignoring string values, etc.) to enable a dynamic flow and flexible junctions between modules.
+* **Reusability**: Just as important as the previous design problem, the components in this part of the framework should be designed in such a way that they can actually be reused throughout the framework.
+* **Extensibility**: It must be possible to add further kinds of _Link_ components and _Iterator_ components. This should be possible without a hassle.
 
 
 ### How can compositions and individual objects be treated in a unified way?
