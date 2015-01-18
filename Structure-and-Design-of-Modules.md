@@ -1,10 +1,10 @@
 ## Structure and Design of Modules 
 Here the structure and overall design aspects of modules are discussed. This design problem influences large parts of the framework and must be cautiously considered. With respect to the requirements (see \refs{rq}), the following points shall be touched upon in the course of this section.
 
-- **Reusability:** The modules of the framework are intended to perform tasks (i.e. reading data from a file, computing moving average, classifying data samples, etc.) such that each module can be utilized multiple times. Configuration of modules should also be constructed in a way that allows reusability.
-- **Extensibility:** Adding further modules to the framework must be easily possible (e.g. new data sources, artificial intelligence algorithms, etc.). Usability of the framework needs to be weighted against the ease of adding new modules.
-- **Iterative:** The modules of the framework must be designed such that they are capable of handling large amounts of data. Their structure should not limit the amount of throughput, but rather enable utilization of arbitrarily large datasets (i.e. starting with several thousands of data samples and going to potentially infinite datasets).
-- **Scalability:** Similarly to the above requirement, the modules should not only be able to handle infinite data streams, but the framework should also cope with large amounts of utilized modules (i.e. several hundred modules).
+- **Reusability**: The modules of the framework are intended to perform tasks (i.e. reading data from a file, computing moving average, classifying data samples, etc.) such that each module can be utilized multiple times. Configuration of modules should also be constructed in a way that allows reusability.
+- **Extensibility**: Adding further modules to the framework must be easily possible (e.g. new data sources, artificial intelligence algorithms, etc.). Usability of the framework needs to be weighted against the ease of adding new modules.
+- **Iterative**: The modules of the framework must be designed such that they are capable of handling large amounts of data. Their structure should not limit the amount of throughput, but rather enable utilization of arbitrarily large datasets (i.e. starting with several thousands of data samples and going to potentially infinite datasets).
+- **Scalability**: Similarly to the above requirement, the modules should not only be able to handle infinite data streams, but the framework should also cope with large amounts of utilized modules (i.e. several hundred modules).
 
 
 ### Which functionality must a module provide?
