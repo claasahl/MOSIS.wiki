@@ -1,10 +1,10 @@
 This section discusses matters related to the third design problem (i.e. data sources and sinks). Several related requirements (see \refs{rq}) are picked-up in the course of this section. The most involved ones are highlighted hereafter.
 
-* **Stream-based:** This part of the framework must be designed in such a way that it enables a stream-based processing of data samples. The reading and writing mechanisms should work with a single data sample at a time.
-* **Scalability:** These mechanisms must also be able to handle varying sizes of datasets. Smaller datasets (i.e. less than $10^4$ data samples) as well as large datasets (i.e. greater than $10^6$ data samples) should be supported.
-* **Reusability:** The components in this part of the framework should be designed to be reusable. The interfaces and classes for accessing data should be utilized multiple times.
-* **Extensibility:** It should be easy to add support for further data formats as well as data storage places.
-* **Support for distribution:** The components should be designed to enable inter-process and inter-machine communications. There should be the option to utilize network-based communication protocols.
+* **Stream-based**: This part of the framework must be designed in such a way that it enables a stream-based processing of data samples. The reading and writing mechanisms should work with a single data sample at a time.
+* **Scalability**: These mechanisms must also be able to handle varying sizes of datasets. Smaller datasets (i.e. less than $10^4$ data samples) as well as large datasets (i.e. greater than $10^6$ data samples) should be supported.
+* **Reusability**: The components in this part of the framework should be designed to be reusable. The interfaces and classes for accessing data should be utilized multiple times.
+* **Extensibility**: It should be easy to add support for further data formats as well as data storage places.
+* **Support for distribution**: The components should be designed to enable inter-process and inter-machine communications. There should be the option to utilize network-based communication protocols.
 
 ### Where does data come from and go to? 
 The whole framework would not make much sense without an easy possibility to utilize existing data data sources (i.e. files, network, etc.). Thus, the framework provides the means to read and write arbitrary data. It should enable developers to access available data files, network-based data sources and so on. However, there should be no tight coupling between the framework and its data sources or data sinks. Instead, they should be an integral part of it (i.e. they should be a regular module). This way data sources and sinks can be treated uniformly with any other module in the framework. In order to accomplish this, the strategy design pattern is employed to avoid unnecessary redundancies in the source code.
